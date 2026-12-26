@@ -1,5 +1,4 @@
 #include "display.h"
-#include <stdlib.h>
 
 static const SDL_Scancode keys[NUM_OF_KEYS] = {
   SDL_SCANCODE_X, // 0x0
@@ -115,7 +114,7 @@ static void audio_callback(void* userdata, uint8_t* stream, int len) {
   static int phase = 0;
   Sint16* out = (Sint16*) stream;
 
-  for (int i = 0; i < len; i++) {
+  for (int i = 0; i < len / 2; i++) {
     if (phase < 50) {
       out[i] =  3000;
     } else {
@@ -132,7 +131,7 @@ void audio_init() {
   want.format = AUDIO_S16SYS;
   want.channels = 1;
   want.samples = 512;
-  //want.callback = audio_callback();
+  want.callback = audio_callback;
   
 
   audio_device = SDL_OpenAudioDevice(NULL, 0, &want, NULL, 0);
