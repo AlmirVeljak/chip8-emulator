@@ -66,4 +66,5 @@ A 0 B F         Z X C V
 ## References
  
 - [Cowgod’s CHIP-8 Technical Reference](http://devernay.free.fr/hacks/chip8/C8TECH10.HTM)
+- [chip8-roms](https://github.com/kripod/chip8-roms)
  
