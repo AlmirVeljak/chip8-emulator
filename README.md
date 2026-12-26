@@ -59,7 +59,6 @@ A 0 B F         Z X C V
  
 ## Known limitations
  
-- Sound is only the terminal bell character.
 - The delay and sound timers count down once per instruction, so they run faster than the standard 60 Hz.
 - The emulator expects a ROM path and doesn’t handle a missing argument.
  
