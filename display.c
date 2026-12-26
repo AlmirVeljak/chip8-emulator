@@ -1,4 +1,5 @@
 #include "display.h"
+#include <stdlib.h>
 
 static const SDL_Scancode keys[NUM_OF_KEYS] = {
   SDL_SCANCODE_X, // 0x0
@@ -18,6 +19,8 @@ static const SDL_Scancode keys[NUM_OF_KEYS] = {
   SDL_SCANCODE_F, // 0xE
   SDL_SCANCODE_V  // 0xF
 };
+
+static SDL_AudioDeviceID audio_device; 
 
 /**
  * Display initializer
@@ -106,4 +109,38 @@ void display_delete(GFXDisplay *display) {
   if (display->window) SDL_DestroyWindow(display->window);
 
   SDL_Quit();
+}
+
+static void audio_callback(void* userdata, uint8_t* stream, int len) {
+  static int phase = 0;
+  Sint16* out = (Sint16*) stream;
+
+  for (int i = 0; i < len; i++) {
+    if (phase < 50) {
+      out[i] =  3000;
+    } else {
+      out[i] = -3000;
+    }
+    phase = (phase + 1) % 100;
+  }
+}
+
+void audio_init() {
+  SDL_AudioSpec want;
+  SDL_zero(want);
+  want.freq = 44100;
+  want.format = AUDIO_S16SYS;
+  want.channels = 1;
+  want.samples = 512;
+  //want.callback = audio_callback();
+  
+
+  audio_device = SDL_OpenAudioDevice(NULL, 0, &want, NULL, 0);
+  if (!audio_device) {
+    fprintf(stderr, "Audio failed: %s\n", SDL_GetError());
+  }
+}
+
+void audio_set(int on) {
+  if (audio_device) SDL_PauseAudioDevice(audio_device, !on);
 }

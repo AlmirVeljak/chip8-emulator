@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include <time.h>
 #include "chip8.h"
 #include "display.h"
@@ -24,14 +23,13 @@ int main(int argc, char** argv) {
     }
 
     for (int i = 0; i < 10; i++) { // 10 cycles per frame
-      emulate_cycle(&chip8);
-
-      if (chip8.delay_timer > 0) chip8.delay_timer--;
-      if (chip8.sound_timer > 0) {
-        chip8.sound_timer--;
-        if (chip8.sound_timer == 0) printf("\a");
-      }
+      emulate_cycle(&chip8); 
     }
+
+    audio_set(chip8.sound_timer > 0);
+
+    if (chip8.delay_timer > 0) chip8.delay_timer--;
+    if (chip8.sound_timer > 0) chip8.sound_timer--;
 
     if (chip8.draw_flag) {
       display_draw(&display, &chip8);
