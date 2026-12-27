@@ -9,7 +9,7 @@ int main(int argc, char** argv) {
   chip8_init(&chip8);
   load_rom(&chip8, argv[1]);
   display_init(&display, 10); // 640x320 window
-  
+  audio_init();  
 
   SDL_Event event;
   int running = 1;
